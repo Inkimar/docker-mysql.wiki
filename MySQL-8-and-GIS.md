@@ -1,0 +1,23 @@
+# from foss4g, video
+https://www.youtube.com/watch?v=6zJ0swD17ow
+
+# Creating table 't'
+
+```
+create table t(
+ id integer AUTO_INCREMENT PRIMARY KEY,
+ pt POINT SRID 4326 NOT NULL
+);
+```
+
+## describe table 't'
+```
+mysql> desc t;
++-------+-------+------+-----+---------+----------------+
+| Field | Type  | Null | Key | Default | Extra          |
++-------+-------+------+-----+---------+----------------+
+| id    | int   | NO   | PRI | NULL    | auto_increment |
+| pt    | point | NO   |     | NULL    |                |
++-------+-------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+```
