@@ -98,15 +98,16 @@ mysql> select id, st_astext(pt,'axis-order=long-lat') from t;
 
 ## Insert Bukarest & Stockholm + SELECT into variable
 
-1. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(59.3454 18.0699)',4326));
-2. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4574 26.0933)',4326));
+1. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4574 26.0933)',4326)); -- Bukarest
+2. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(59.3454 18.0699)',4326)); -- Stockholm
+
 
 *** 
 
-1. bukarest : select (pt) into @g7 from t where id=7; 
-2. stockholm : select (pt) into @g8 from t where id=8; 
+1. Bukarest : select (pt) into @g7 from t where id=7; 
+2. Stockholm : select (pt) into @g8 from t where id=8; 
 
-Check the distance
+Check the distance between Bukarest and Stockholm
 
 ```
 SELECT ST_Distance(@g7, @g8);
