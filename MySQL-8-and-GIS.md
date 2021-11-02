@@ -1,4 +1,4 @@
-# from foss4g, video
+# Information from foss4g, video
 https://www.youtube.com/watch?v=6zJ0swD17ow
 
 # creating table 't'
