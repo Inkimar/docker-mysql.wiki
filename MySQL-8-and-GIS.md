@@ -43,6 +43,19 @@ mysql> desc t;
 
 
 # Spatial Reference Systems
+- https://blog.fortrabbit.com/geographic-features-spatial-data-mysql-8
+
+```
+Coordinate reference systems
+
+A geometric object consists of points in space. 
+To anchor a geographic feature within the real world, the corresponding geometric object needs to be linked to a known coordinate reference system. Such a system is also commonly called a "spatial reference system". 
+Only when the coordinate reference systems for two geometric objects are known can we reason about the spatial relations between the two objects.
+
+SRID 	Description 	Unit
+4326 	GPS satellite navigation system; also used for NATO military geodetic surveying. 	degrees
+3857 	Web mapping and visualization applications: Google Maps, Open Street Maps, etc. 	meters
+```
 
 
 # ESPG
