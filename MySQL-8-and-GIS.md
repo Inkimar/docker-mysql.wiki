@@ -10,7 +10,7 @@
 https://www.youtube.com/watch?v=6zJ0swD17ow
 
 ## 'TABLE t' -> creating table 't'
-
+- Here, locked to '4326' so that nobody can insert other coordinates by mistake.
 
 ```
 create table t(
@@ -41,6 +41,8 @@ mysql> desc t;
 ```
 
 ### INSERT into pt (POINT -> 4326)
+- inserting 'latitude longitude' - in that order.
+
 1. works
 
 ```
@@ -52,6 +54,11 @@ INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4355 26.1025)',4326));
 ```
 SET @g1 = 'POINT(44.4355 26.1025)'; 
 INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1,4326));
+```
+
+3. or being explicit (lat-long is the default order)
+```
+ INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1,4326,'axis-order=lat-long'));
 ```
 
 ### select pt from table 't'
