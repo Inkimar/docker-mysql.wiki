@@ -11,12 +11,20 @@ https://www.youtube.com/watch?v=6zJ0swD17ow
 
 ## creating table 't'
 
+
 ```
 create table t(
  id integer AUTO_INCREMENT PRIMARY KEY,
  pt POINT SRID 4326 NOT NULL
 );
 ```
+
+## create an INDEX
+
+```
+CREATE INDEX pt_idx ON t(pt);
+```
+
 
 ## describe table 't'
 
