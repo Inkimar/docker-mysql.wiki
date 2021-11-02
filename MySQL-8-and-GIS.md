@@ -96,45 +96,30 @@ mysql> select id, st_astext(pt,'axis-order=long-lat') from t;
 3 rows in set (0.00 sec)
 ```
 
-## select into variable
+## Insert Bukarest & Stockholm + SELECT into variable
 
-1. bukarest : select st_astext(pt,'axis-order=lat-long') into @g1 from t where id=1; 
-2. stockholm : select st_astext(pt,'axis-order=lat-long') into @g4 from t where id=4; 
+1. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(59.3454 18.0699)',4326));
+2. INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4574 26.0933)',4326));
 
-```
-mysql> select @g1;
-+------------------------+
-| @g1                    |
-+------------------------+
-| POINT(44.4355 26.1025) |
-+------------------------+
-1 row in set (0.00 sec)
-```
+*** 
 
-Stockholm
-```
-mysql> select @g4;
-+------------------------+
-| @g4                    |
-+------------------------+
-| POINT(59.3454 18.0699) |
-+------------------------+
-1 row in set (0.00 sec)
+1. bukarest : select (pt) into @g7 from t where id=7; 
+2. stockholm : select (pt) into @g8 from t where id=8; 
 
-
-
-
-3. look at the variable
-```
-mysql> select @g1;
-+------------+
-| @g1        |
-+------------+
-| POINT(1 1) |
-+------------+
-1 row in set (0.01 sec)
+Check the distance
 
 ```
+SELECT ST_Distance(@g7, @g8);
+```
+
+
+
+
+
+
+
+
+
 
 
 
