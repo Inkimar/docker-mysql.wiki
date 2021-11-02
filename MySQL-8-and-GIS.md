@@ -40,17 +40,18 @@ mysql> desc t;
 
 ```
 
-### insert
+### INSERT into pt (POINT -> 4326)
 1. works
 
 ```
 INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4355 26.1025)',4326));
 ```
-2. testing
+
+2. insert, using variable @g1
 
 ```
 SET @g1 = 'POINT(44.4355 26.1025)'; 
-INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1), 4326)
+INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1,4326));
 ```
 
 ### select pt from table 't'
