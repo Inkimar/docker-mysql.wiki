@@ -51,7 +51,7 @@ ALTER TABLE tt ADD pt POINT;
 
 ```
 SET @g1 = 'POINT(1 1)';
-INSERT INTO tt VALUES (ST_GeomFromText(@g1))
+INSERT INTO tt (pt) VALUES (ST_GeomFromText(@g1))
 ```
 
 3. look at the variable
@@ -66,6 +66,9 @@ mysql> select @g1;
 
 ```
 
+```
+SELECT ST_AsText(pt) FROM tt; 
+```
 
 # Spatial Reference Systems
 - https://blog.fortrabbit.com/geographic-features-spatial-data-mysql-8
