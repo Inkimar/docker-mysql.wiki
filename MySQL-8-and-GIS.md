@@ -128,6 +128,9 @@ mysql> select @g1;
 SELECT ST_AsText(pt) FROM tt; 
 ```
 
+# MySQL and GeoJSON
+- if you are using leaflet or openlayers
+
 # Spatial Reference Systems
 - https://blog.fortrabbit.com/geographic-features-spatial-data-mysql-8
 
