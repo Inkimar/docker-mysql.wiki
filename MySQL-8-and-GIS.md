@@ -30,3 +30,18 @@ mysql> desc t;
 +-------+-------+------+-----+---------+----------------+
 2 rows in set (0.00 sec)
 ```
+
+
+
+
+# Spatial Reference Systems
+
+
+# ESPG
+
+## EPSG Dataset 9.3
+- 4668 projected
+- 483 geographic
+
+## EPSG SRS
+EPSG SRS:s are always lat-long
