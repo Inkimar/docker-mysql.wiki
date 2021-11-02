@@ -70,4 +70,5 @@ EPSG SRS:s are always lat-long
 
 # Explanations
 
-1.  SRID -> Spatial Reference system IDentifier 
+1. SRID -> Spatial Reference system IDentifier 
+2. WKT ->  "Well-known Text"  representation of geometry, 
