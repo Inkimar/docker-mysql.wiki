@@ -19,14 +19,14 @@ create table t(
 );
 ```
 
-## create an INDEX
+### create an INDEX
 
 ```
 CREATE INDEX pt_idx ON t(pt);
 ```
 
 
-## describe table 't'
+###  describe table 't'
 
 ```
 mysql> desc t;
@@ -39,7 +39,32 @@ mysql> desc t;
 2 rows in set (0.00 sec)
 ```
 
+## creating table 'tt' (another option)
+1. Create a table with only 2 attributes (geometry and point).
 
+```
+CREATE TABLE tt (geom GEOMETRY);
+ALTER TABLE tt ADD pt POINT;
+```
+
+2. insert data
+
+```
+SET @g1 = 'POINT(1 1)';
+INSERT INTO tt VALUES (ST_GeomFromText(@g1))
+```
+
+3. look at the variable
+```
+mysql> select @g1;
++------------+
+| @g1        |
++------------+
+| POINT(1 1) |
++------------+
+1 row in set (0.01 sec)
+
+```
 
 
 # Spatial Reference Systems
