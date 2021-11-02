@@ -147,7 +147,8 @@ SRID 	Description 	Unit
 ```
 
 
-# ESPG
+# EPSG
+- https://www.spatialreference.org/ref/epsg/
 
 ## EPSG Dataset 9.3
 - 4668 projected
