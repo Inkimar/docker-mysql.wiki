@@ -9,7 +9,7 @@
 # Information from foss4g, video
 https://www.youtube.com/watch?v=6zJ0swD17ow
 
-## creating table 't'
+## 'TABLE t' -> creating table 't'
 
 
 ```
@@ -37,7 +37,27 @@ mysql> desc t;
 | pt    | point | NO   |     | NULL    |                |
 +-------+-------+------+-----+---------+----------------+
 2 rows in set (0.00 sec)
+
 ```
+
+### insert
+1. works
+
+```
+INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4355 26.1025)',4326));
+```
+2. testing
+
+```
+SET @g1 = 'POINT(44.4355 26.1025)'; 
+INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1), 4326)
+```
+
+### select pt from table 't'
+```
+SELECT ST_AsText(pt) FROM t;
+```
+
 
 ## creating table 'tt' (another option)
 1. Create a table with only 2 attributes (geometry and point).
@@ -51,7 +71,8 @@ ALTER TABLE tt ADD pt POINT;
 
 ```
 SET @g1 = 'POINT(1 1)';
-INSERT INTO tt (pt) VALUES (ST_GeomFromText(@g1))
+INSERT INTO t  (pt) VALUES (ST_GeomFromText('POINT(44.4355 26.1025)',4326));
+-- INSERT INTO tt (pt) VALUES (ST_GeomFromText(@g1))
 ```
 
 3. look at the variable
