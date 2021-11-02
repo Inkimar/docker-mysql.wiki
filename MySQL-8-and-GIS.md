@@ -1,7 +1,7 @@
 # from foss4g, video
 https://www.youtube.com/watch?v=6zJ0swD17ow
 
-# Creating table 't'
+# creating table 't'
 
 ```
 create table t(
@@ -11,6 +11,7 @@ create table t(
 ```
 
 ## describe table 't'
+
 ```
 mysql> desc t;
 +-------+-------+------+-----+---------+----------------+
