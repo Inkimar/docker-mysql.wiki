@@ -66,6 +66,35 @@ INSERT INTO t (pt) VALUES (ST_GeomFromText(@g1,4326));
 SELECT ST_AsText(pt) FROM t;
 ```
 
+### select , being explicit
+
+1. The default order = 'axis-order=lat-long' 
+```
+mysql> select id, st_astext(pt,'axis-order=lat-long') from t;
++----+-------------------------------------+
+| id | st_astext(pt,'axis-order=lat-long') |
++----+-------------------------------------+
+|  1 | POINT(44.4355 26.1025)              |
+|  2 | POINT(44.4355 26.1025)              |
+|  3 | POINT(44.4355 26.1025)              |
++----+-------------------------------------+
+3 rows in set (0.00 sec)
+
+```
+
+2.  Changing the order to => 'axis-order=long-lat'
+
+```
+mysql> select id, st_astext(pt,'axis-order=long-lat') from t;
++----+-------------------------------------+
+| id | st_astext(pt,'axis-order=long-lat') |
++----+-------------------------------------+
+|  1 | POINT(26.1025 44.4355)              |
+|  2 | POINT(26.1025 44.4355)              |
+|  3 | POINT(26.1025 44.4355)              |
++----+-------------------------------------+
+3 rows in set (0.00 sec)
+```
 
 ## creating table 'tt' (another option)
 1. Create a table with only 2 attributes (geometry and point).
