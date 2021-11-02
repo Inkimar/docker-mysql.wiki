@@ -1,3 +1,7 @@
+# Article on Medium
+https://medium.com/sysf/playing-with-geometry-spatial-data-type-in-mysql-645b83880331
+
+
 # You can read about OGC from opengeospatial.org.
 1. https://www.ogc.org/
 
